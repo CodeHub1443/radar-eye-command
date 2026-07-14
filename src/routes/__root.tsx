@@ -208,8 +208,8 @@ function SideNav() {
                 to={item.to}
                 className={`group flex items-center gap-3 rounded px-2.5 py-2 text-xs font-mono uppercase tracking-wider transition-all ${
                   active
-                    ? "bg-primary/15 text-primary border-l-2 border-primary shadow-[0_0_20px_-4px_var(--cyan-glow)]"
-                    : "text-muted-foreground border-l-2 border-transparent hover:text-primary hover:bg-primary/5"
+                    ? "bg-primary/10 text-primary border-l-2 border-primary"
+                    : "text-muted-foreground border-l-2 border-transparent hover:text-foreground hover:bg-accent/40"
                 }`}
               >
                 <Icon className="h-4 w-4 shrink-0" />
