@@ -1,4 +1,6 @@
 import type { CameraFeed } from "@/components/hud/CameraTile";
+import vid1 from "@/assets/vid1.mp4.asset.json";
+import vid2 from "@/assets/vid2.mp4.asset.json";
 
 export const CAMERAS: CameraFeed[] = [
   {
@@ -9,9 +11,10 @@ export const CAMERAS: CameraFeed[] = [
     confidence: 0.93,
     aiOn: true,
     health: 98,
+    videoSrc: vid1.url,
     detections: [
-      { label: "PERSON", confidence: 0.98, distance: "12 m", level: 1, x: 22, y: 48, w: 10, h: 30 },
-      { label: "PERSON", confidence: 0.94, distance: "14 m", level: 1, x: 40, y: 50, w: 9, h: 28 },
+      { label: "MILITARY", confidence: 0.89, distance: "18 m", level: 1, x: 62, y: 38, w: 14, h: 32 },
+      { label: "CIVILIAN", confidence: 0.82, distance: "22 m", level: 1, x: 40, y: 46, w: 8, h: 26 },
     ],
   },
   {
@@ -22,33 +25,32 @@ export const CAMERAS: CameraFeed[] = [
     confidence: 0.99,
     aiOn: true,
     health: 99,
+    videoSrc: vid2.url,
     detections: [
-      { label: "RIFLE", confidence: 0.99, distance: "24 m", level: 3, x: 48, y: 42, w: 22, h: 34 },
+      { label: "CIVILIAN", confidence: 0.65, distance: "26 m", level: 2, x: 30, y: 50, w: 8, h: 30 },
     ],
   },
   {
     id: "CAM-18",
     location: "Motor Pool · Sector C",
-    fps: 30,
-    latency: 26,
-    confidence: 0.88,
-    aiOn: true,
-    health: 96,
-    detections: [
-      { label: "MACHETE", confidence: 0.86, distance: "8 m", level: 2, x: 55, y: 55, w: 14, h: 22 },
-    ],
+    fps: 0,
+    latency: 0,
+    confidence: 0,
+    aiOn: false,
+    health: 0,
+    blank: true,
+    detections: [],
   },
   {
     id: "CAM-23",
     location: "South Watchtower · Sector D",
-    fps: 30,
-    latency: 34,
-    confidence: 0.91,
-    aiOn: true,
-    health: 94,
-    detections: [
-      { label: "CROWD · 21", confidence: 0.93, distance: "45 m", level: 1, x: 20, y: 45, w: 60, h: 40 },
-    ],
+    fps: 0,
+    latency: 0,
+    confidence: 0,
+    aiOn: false,
+    health: 0,
+    blank: true,
+    detections: [],
   },
 ];
 

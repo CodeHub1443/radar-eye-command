@@ -45,52 +45,53 @@
 }
 
 :root {
-  --radius: 0.375rem;
+  --radius: 0.25rem;
 
-  /* Graphite / navy base */
-  --background: oklch(0.16 0.02 250);
-  --foreground: oklch(0.95 0.02 220);
-  --panel: oklch(0.19 0.025 250 / 0.72);
-  --panel-elevated: oklch(0.22 0.03 250 / 0.85);
+  /* Graphite base */
+  --background: oklch(0.17 0.008 250);
+  --foreground: oklch(0.92 0.008 240);
+  --panel: oklch(0.21 0.008 250);
+  --panel-elevated: oklch(0.24 0.008 250);
 
-  --card: oklch(0.19 0.025 250);
-  --card-foreground: oklch(0.95 0.02 220);
-  --popover: oklch(0.18 0.025 250);
-  --popover-foreground: oklch(0.95 0.02 220);
+  --card: oklch(0.21 0.008 250);
+  --card-foreground: oklch(0.92 0.008 240);
+  --popover: oklch(0.20 0.008 250);
+  --popover-foreground: oklch(0.92 0.008 240);
 
-  /* Cyan holographic primary */
-  --primary: oklch(0.82 0.16 210);
-  --primary-foreground: oklch(0.12 0.02 250);
-  --cyan-glow: oklch(0.82 0.19 205);
-  --hud: oklch(0.82 0.16 210);
-  --hud-dim: oklch(0.55 0.12 215);
+  /* Muted slate accent (no cyan neon) */
+  --primary: oklch(0.72 0.055 230);
+  --primary-foreground: oklch(0.15 0.008 250);
+  --cyan-glow: oklch(0.68 0.06 230);
+  --hud: oklch(0.72 0.055 230);
+  --hud-dim: oklch(0.55 0.03 230);
 
-  --secondary: oklch(0.28 0.04 250);
-  --secondary-foreground: oklch(0.95 0.02 220);
+  --secondary: oklch(0.28 0.01 250);
+  --secondary-foreground: oklch(0.92 0.008 240);
 
-  --muted: oklch(0.24 0.03 250);
-  --muted-foreground: oklch(0.65 0.03 230);
+  --muted: oklch(0.25 0.008 250);
+  --muted-foreground: oklch(0.62 0.012 235);
 
-  --accent: oklch(0.28 0.06 210);
-  --accent-foreground: oklch(0.95 0.02 220);
+  --accent: oklch(0.28 0.015 240);
+  --accent-foreground: oklch(0.92 0.008 240);
 
-  --amber-glow: oklch(0.82 0.17 75);
-  --red-glow: oklch(0.68 0.24 25);
-  --success: oklch(0.75 0.18 150);
+  /* Alert levels: L1 blue, L2 amber, L3 red — muted, not neon */
+  --amber-glow: oklch(0.78 0.13 78);
+  --red-glow: oklch(0.62 0.17 25);
+  --success: oklch(0.68 0.11 150);
 
-  --destructive: oklch(0.65 0.24 25);
-  --destructive-foreground: oklch(0.98 0.01 0);
+  --destructive: oklch(0.62 0.17 25);
+  --destructive-foreground: oklch(0.98 0.005 0);
 
-  --border: oklch(0.82 0.16 210 / 0.18);
-  --input: oklch(0.28 0.03 250);
-  --ring: oklch(0.82 0.16 210 / 0.55);
+  --border: oklch(0.32 0.008 250);
+  --input: oklch(0.28 0.008 250);
+  --ring: oklch(0.55 0.04 230);
 
-  --grid-line: oklch(0.82 0.16 210 / 0.08);
+  --grid-line: oklch(0.28 0.008 250 / 0.35);
 }
 
 .dark {
-  --background: oklch(0.16 0.02 250);
-  --foreground: oklch(0.95 0.02 220);
+  --background: oklch(0.17 0.008 250);
+  --foreground: oklch(0.92 0.008 240);
 }
 
 @layer base {
@@ -105,119 +106,63 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  body {
-    background-image:
-      radial-gradient(ellipse at 20% 0%, oklch(0.24 0.08 210 / 0.35), transparent 60%),
-      radial-gradient(ellipse at 100% 100%, oklch(0.22 0.06 260 / 0.35), transparent 60%),
-      linear-gradient(var(--grid-line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-    background-size: auto, auto, 48px 48px, 48px 48px;
-    background-attachment: fixed;
-  }
-
   ::selection {
-    background: var(--cyan-glow);
+    background: var(--primary);
     color: var(--background);
   }
 }
 
-/* ============ HUD utilities ============ */
+/* ============ Panel utilities — flat, no glow ============ */
 
 @utility hud-panel {
-  background: linear-gradient(180deg, var(--panel), var(--panel-elevated));
+  background: var(--panel);
   border: 1px solid var(--border);
-  backdrop-filter: blur(10px);
   box-shadow:
-    inset 0 1px 0 oklch(1 0 0 / 0.04),
-    0 0 0 1px oklch(0 0 0 / 0.4),
-    0 20px 40px -20px oklch(0 0 0 / 0.6);
+    0 1px 0 oklch(1 0 0 / 0.02) inset,
+    0 1px 2px oklch(0 0 0 / 0.4);
   position: relative;
 }
 
 @utility hud-panel-glow {
-  box-shadow:
-    inset 0 1px 0 oklch(1 0 0 / 0.06),
-    0 0 0 1px var(--cyan-glow),
-    0 0 24px -4px oklch(0.82 0.19 205 / 0.35);
+  border-color: var(--primary);
 }
 
+/* Kept for compatibility, but reduced to a plain 1px inset frame — no neon corners */
 @utility hud-corner {
   position: relative;
-  &::before, &::after {
-    content: "";
-    position: absolute;
-    width: 10px;
-    height: 10px;
-    border: 1px solid var(--cyan-glow);
-    pointer-events: none;
-  }
-  &::before {
-    top: -1px;
-    left: -1px;
-    border-right: none;
-    border-bottom: none;
-  }
-  &::after {
-    bottom: -1px;
-    right: -1px;
-    border-left: none;
-    border-top: none;
-  }
 }
 
 @utility text-glow-cyan {
-  color: var(--cyan-glow);
-  text-shadow: 0 0 12px oklch(0.82 0.19 205 / 0.6);
+  color: var(--primary);
 }
 
 @utility text-glow-amber {
   color: var(--amber-glow);
-  text-shadow: 0 0 12px oklch(0.82 0.17 75 / 0.6);
 }
 
 @utility text-glow-red {
   color: var(--red-glow);
-  text-shadow: 0 0 14px oklch(0.68 0.24 25 / 0.7);
 }
 
+/* Scanline no longer draws a moving band; it just stays as a hook */
 @utility scanline {
   position: relative;
   overflow: hidden;
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      to bottom,
-      transparent 0%,
-      oklch(0.82 0.19 205 / 0.08) 50%,
-      transparent 100%
-    );
-    background-size: 100% 8px;
-    pointer-events: none;
-    animation: scan 6s linear infinite;
-  }
 }
 
 @utility hud-divider {
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--cyan-glow), transparent);
-  opacity: 0.4;
+  background: var(--border);
 }
 
-@keyframes scan {
-  0% { background-position: 0 -100%; }
-  100% { background-position: 0 100%; }
+@keyframes soft-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
 }
 
-@keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 0 0 oklch(0.68 0.24 25 / 0.7); }
-  50% { box-shadow: 0 0 24px 6px oklch(0.68 0.24 25 / 0.4); }
-}
-
-@keyframes pulse-glow-cyan {
-  0%, 100% { box-shadow: 0 0 0 0 oklch(0.82 0.19 205 / 0.5); }
-  50% { box-shadow: 0 0 20px 4px oklch(0.82 0.19 205 / 0.35); }
+@keyframes border-pulse-red {
+  0%, 100% { border-color: var(--red-glow); }
+  50% { border-color: oklch(0.62 0.17 25 / 0.4); }
 }
 
 @keyframes radar-sweep {
@@ -226,23 +171,18 @@
 }
 
 @keyframes blink {
-  0%, 60%, 100% { opacity: 1; }
-  70%, 90% { opacity: 0.2; }
-}
-
-@keyframes breathe {
-  0%, 100% { opacity: 0.7; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.02); }
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
 }
 
 @keyframes ticker {
-  0% { transform: translateY(6px); opacity: 0; }
+  0% { transform: translateY(4px); opacity: 0; }
   100% { transform: translateY(0); opacity: 1; }
 }
 
-@utility animate-pulse-red { animation: pulse-glow 1.6s ease-in-out infinite; }
-@utility animate-pulse-cyan { animation: pulse-glow-cyan 2.4s ease-in-out infinite; }
-@utility animate-radar { animation: radar-sweep 4s linear infinite; }
-@utility animate-blink { animation: blink 1.4s ease-in-out infinite; }
-@utility animate-breathe { animation: breathe 2.4s ease-in-out infinite; }
-@utility animate-ticker { animation: ticker 0.25s ease-out; }
+@utility animate-pulse-red { animation: border-pulse-red 2s ease-in-out infinite; }
+@utility animate-pulse-cyan { animation: soft-pulse 3s ease-in-out infinite; }
+@utility animate-radar { animation: radar-sweep 5s linear infinite; }
+@utility animate-blink { animation: blink 1.8s ease-in-out infinite; }
+@utility animate-breathe { animation: soft-pulse 3s ease-in-out infinite; }
+@utility animate-ticker { animation: ticker 0.2s ease-out; }
