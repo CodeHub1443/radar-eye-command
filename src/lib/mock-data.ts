@@ -10,10 +10,7 @@ export const CAMERAS: CameraFeed[] = [
     aiOn: true,
     health: 98,
     videoSrc: "/videos/vid1.mp4",
-    detections: [
-      { label: "MILITARY", confidence: 0.89, distance: "18 m", level: 1, x: 62, y: 38, w: 14, h: 32 },
-      { label: "CIVILIAN", confidence: 0.82, distance: "22 m", level: 1, x: 40, y: 46, w: 8, h: 26 },
-    ],
+    detections: [],
   },
   {
     id: "CAM-12",
@@ -24,9 +21,7 @@ export const CAMERAS: CameraFeed[] = [
     aiOn: true,
     health: 99,
     videoSrc: "/videos/vid2.mp4",
-    detections: [
-      { label: "CIVILIAN", confidence: 0.65, distance: "26 m", level: 2, x: 30, y: 50, w: 8, h: 30 },
-    ],
+    detections: [],
   },
   {
     id: "CAM-18",
