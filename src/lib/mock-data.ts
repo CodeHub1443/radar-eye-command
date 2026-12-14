@@ -1,6 +1,4 @@
 import type { CameraFeed } from "@/components/hud/CameraTile";
-import vid1 from "@/assets/vid1.mp4.asset.json";
-import vid2 from "@/assets/vid2.mp4.asset.json";
 
 export const CAMERAS: CameraFeed[] = [
   {
@@ -11,7 +9,7 @@ export const CAMERAS: CameraFeed[] = [
     confidence: 0.93,
     aiOn: true,
     health: 98,
-    videoSrc: vid1.url,
+    videoSrc: "/videos/vid1.mp4",
     detections: [
       { label: "MILITARY", confidence: 0.89, distance: "18 m", level: 1, x: 62, y: 38, w: 14, h: 32 },
       { label: "CIVILIAN", confidence: 0.82, distance: "22 m", level: 1, x: 40, y: 46, w: 8, h: 26 },
@@ -25,7 +23,7 @@ export const CAMERAS: CameraFeed[] = [
     confidence: 0.99,
     aiOn: true,
     health: 99,
-    videoSrc: vid2.url,
+    videoSrc: "/videos/vid2.mp4",
     detections: [
       { label: "CIVILIAN", confidence: 0.65, distance: "26 m", level: 2, x: 30, y: 50, w: 8, h: 30 },
     ],
